@@ -1,0 +1,107 @@
+<mvc:View
+    controllerName="com.sap.feedbackapp.controller.Customer"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="customerPage"
+        title="{i18n>customerViewTitle}"
+        showNavButton="false">
+        <content>
+            <Panel
+                headerText="{i18n>customerFeedbackTableTitle}"
+                width="auto"
+                class="sapUiResponsiveMargin sapUiResponsiveContentPadding">
+                <content>
+                    <Table
+                        id="feedbackTable"
+                        items="{/Feedback}"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        noDataText="No feedback available.">
+                        <columns>
+                            <Column><Text text="{i18n>customerFeedbackNameColumn}"/></Column>
+                            <Column><Text text="{i18n>customerFeedbackSubjectColumn}"/></Column>
+                            <Column
+                                minScreenWidth="Tablet"
+                                demandPopin="true"><Text text="{i18n>customerFeedbackMessageColumn}"/></Column>
+                            <Column
+                                minScreenWidth="Tablet"
+                                demandPopin="true"><Text text="{i18n>customerFeedbackCreatedAtColumn}"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{Name}"/>
+                                    <Text text="{Subject}"/>
+                                    <Text text="{Message}"/>
+                                    <Text text="{path:'CreatedAt', formatter:'.formatter.formatTimestamp'}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+
+            <Panel
+                headerText="{i18n>customerSubmitButton}"
+                width="auto"
+                class="sapUiResponsiveMargin sapUiResponsiveContentPadding">
+                <content>
+                    <f:SimpleForm
+                        id="feedbackForm"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        title="{i18n>customerSubmitButton}"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="4"
+                        emptySpanL="4"
+                        emptySpanM="4"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false">
+                        <f:content>
+                            <Label text="{i18n>customerNameLabel}" required="true"/>
+                            <Input
+                                id="nameInput"
+                                value="{local>/Name}"
+                                placeholder="{i18n>customerNameLabel}"
+                                liveChange=".onLiveChange"/>
+
+                            <Label text="{i18n>customerSubjectLabel}" required="true"/>
+                            <Input
+                                id="subjectInput"
+                                value="{local>/Subject}"
+                                placeholder="{i18n>customerSubjectLabel}"
+                                liveChange=".onLiveChange"/>
+
+                            <Label text="{i18n>customerMessageLabel}" required="true"/>
+                            <TextArea
+                                id="messageInput"
+                                value="{local>/Message}"
+                                rows="4"
+                                placeholder="{i18n>customerMessageLabel}"
+                                liveChange=".onLiveChange"/>
+
+                            <Button
+                                id="submitFeedbackButton"
+                                text="{i18n>customerSubmitButton}"
+                                type="Emphasized"
+                                press=".onSubmitFeedback"/>
+                        </f:content>
+                    </f:SimpleForm>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+
+</mvc:View>

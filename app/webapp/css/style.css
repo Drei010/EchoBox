@@ -1,0 +1,9 @@
+.myApp .sapMPageHeader .sapMBarLeft, .myApp .sapMPageHeader .sapMBarRight {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.myApp .sapMPageHeader .sapMBarMiddle {
+    flex: 1;
+}

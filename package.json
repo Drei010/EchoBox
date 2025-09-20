@@ -1,0 +1,51 @@
+{
+  "name": "echobox",
+  "version": "1.0.0",
+  "description": "A simple CAP project for EchoBox.",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "express": "^4",
+    "sqlite3": "^5"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "rimraf": "^3.0.2"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "deploy": "cds deploy --to sqlite:db.sqlite",
+    "undeploy": "rimraf db.sqlite"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "database": "db.sqlite"
+        }
+      }
+    },
+    "build": {
+      "target": ".build",
+      "tasks": [
+        {
+          "for": "hana",
+          "dest": "db"
+        },
+        {
+          "for": "node",
+          "dest": "srv"
+        },
+        {
+          "for": "html5",
+          "dest": "app/dist"
+        }
+      ]
+    },
+    "app": {
+        "path": "app/webapp"
+    }
+  }
+}

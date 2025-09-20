@@ -1,0 +1,120 @@
+<mvc:View
+    controllerName="com.sap.feedbackapp.controller.Admin"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="adminPage"
+        title="{i18n>adminViewTitle}"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+        <content>
+            <Panel
+                headerText="{i18n>adminLoginButton}"
+                width="auto"
+                class="sapUiResponsiveMargin sapUiResponsiveContentPadding"
+                visible="{!local>/loggedIn}">
+                <content>
+                    <f:SimpleForm
+                        id="loginForm"
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        title="{i18n>adminLoginButton}"
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="4"
+                        emptySpanL="4"
+                        emptySpanM="4"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false">
+                        <f:content>
+                            <Label text="{i18n>adminPasswordLabel}" required="true"/>
+                            <Input
+                                id="passwordInput"
+                                type="Password"
+                                value="{local>/password}"
+                                placeholder="{i18n>adminPasswordLabel}"
+                                liveChange=".onLiveChange"/>
+                            <Button
+                                id="loginButton"
+                                text="{i18n>adminLoginButton}"
+                                type="Emphasized"
+                                press=".onLogin"/>
+                        </f:content>
+                    </f:SimpleForm>
+                </content>
+            </Panel>
+
+            <Panel
+                headerText="{i18n>adminFeedbackTableTitle}"
+                width="auto"
+                class="sapUiResponsiveMargin sapUiResponsiveContentPadding"
+                visible="{local>/loggedIn}">
+                <content>
+                    <Table
+                        id="adminFeedbackTable"
+                        items="{/Feedback}"
+                        growing="true"
+                        growingScrollToLoad="true"
+                        noDataText="No feedback available.">
+                        <columns>
+                            <Column><Text text="{i18n>customerFeedbackNameColumn}"/></Column>
+                            <Column><Text text="{i18n>customerFeedbackSubjectColumn}"/></Column>
+                            <Column
+                                minScreenWidth="Tablet"
+                                demandPopin="true"><Text text="{i18n>customerFeedbackMessageColumn}"/></Column>
+                            <Column
+                                minScreenWidth="Tablet"
+                                demandPopin="true"><Text text="{i18n>customerFeedbackCreatedAtColumn}"/></Column>
+                            <Column
+                                width="10%"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"><Text text="Hidden"/></Column>
+                            <Column
+                                width="15%"
+                                minScreenWidth="Tablet"
+                                demandPopin="true"><Text text="Actions"/></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{Name}"/>
+                                    <Text text="{Subject}"/>
+                                    <Text text="{Message}"/>
+                                    <Text text="{path:'CreatedAt', formatter:'.formatter.formatTimestamp'}"/>
+                                    <CheckBox selected="{Hidden}" editable="false"/>
+                                    <HBox>
+                                        <Button
+                                            icon="sap-icon://hide"
+                                            tooltip="{i18n>adminFeedbackHideButton}"
+                                            press=".onHideFeedback"
+                                            visible="{!Hidden}"/>
+                                        <Button
+                                            icon="sap-icon://show"
+                                            tooltip="Show Feedback"
+                                            press=".onShowFeedback"
+                                            visible="{Hidden}"/>
+                                        <Button
+                                            icon="sap-icon://delete"
+                                            tooltip="{i18n>adminFeedbackDeleteButton}"
+                                            press=".onDeleteFeedback"/>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+
+</mvc:View>

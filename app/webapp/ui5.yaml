@@ -1,0 +1,29 @@
+specVersion: "2.6"
+metadata:
+  name: com.sap.feedbackapp
+type: application
+resources:
+  configuration:
+    propertiesFileSourceEncoding: UTF-8
+builder:
+  resources:
+    excludes:
+      - "/test/**"
+      - ".DS_Store"
+  # customTasks:
+  #   - name: ui5-task-zipper
+  #     beforeTask: generateCachebusterInfo
+# server:
+#   customMiddleware:
+#     - name: fiori-tools-proxy
+#       afterMiddleware: compression
+#       configuration:
+#         port: 3000
+#         backend:
+#           - path: /sap
+#             url: "https://services.odata.org"
+#     - name: fiori-tools-appreload
+#       afterMiddleware: compression
+#       configuration:
+#         port: 35729
+#         path: webapp
